@@ -541,3 +541,9 @@ gradle-app.setting
 # JDT-specific (Eclipse Java Development Tools)
 .classpath
 
+
+# stonecutter / gradle nodes
+versions/*/build/
+versions/*/.gradle/
+versions/*/runs/
+.kotlin/

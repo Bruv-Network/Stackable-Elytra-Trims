@@ -12,19 +12,38 @@ This addon uses Elytra Trims rendering API to intercept the trim renderer. When 
 
 ## Requirements
 
-- **Minecraft** 26.1+
 - [Stackable Trims](https://modrinth.com/mod/stackable-trims)
-- [Elytra Trims](https://modrinth.com/mod/elytra-trims)
+- [Elytra Trims](https://modrinth.com/mod/elytra-trims), the version listed below or newer
 
-## Supported Platforms
+## Supported Versions
 
-- Fabric
-- NeoForge
+| Minecraft | Loaders | Elytra Trims |
+| --- | --- | --- |
+| 1.20.1 | Fabric, Forge | 3.10.0 |
+| 1.21–1.21.1 | Fabric, NeoForge | 3.10.0 |
+| 1.21.4 | Fabric | 4.0.0-alpha.3 |
+| 1.21.5 | Fabric, NeoForge | 4.3.2 |
+| 1.21.6–1.21.8 | Fabric, NeoForge | 4.5.8 |
+| 1.21.9–1.21.10 | Fabric, NeoForge | 4.5.8 |
+| 1.21.11 | Fabric, NeoForge | 4.6.2 |
+| 26.1–26.1.2 | Fabric | 4.9.1 |
+| 26.1.2 | NeoForge | 4.9.1 |
+| 26.2 | Fabric, NeoForge | 4.9.1 |
+| 26.3 | Fabric, NeoForge | 4.9.1 |
+
+Elytra Trims has no NeoForge release for 1.21.4, and its 4.9 NeoForge release covers only 26.1.2 of the 26.1 line.
 
 ## Building
 
+Every version and loader is built from one source tree with [Stonecutter](https://stonecutter.kikugie.dev/):
+
 ```sh
-./gradlew build
+./gradlew chiseledBuild
 ```
 
-Output JARs will be in `fabric/build/libs/` and `neoforge/build/libs/`.
+Each node's jar is in `versions/<node>/build/libs/`.
+
+## Releasing
+
+Push a tag matching `mod.version` in `gradle.properties`, such as `v2.0.0`. The Release workflow builds every node and
+uploads it to Modrinth and CurseForge. It needs the repository secrets `MODRINTH_TOKEN` and `CURSEFORGE_TOKEN`.

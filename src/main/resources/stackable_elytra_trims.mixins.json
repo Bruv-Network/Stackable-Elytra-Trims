@@ -1,0 +1,16 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.golem.stackableelytratrims.mixin",
+  "compatibilityLevel": "${mixin_compatibility}",
+  "refmap": "stackable_elytra_trims.refmap.json",
+  "mixins": [
+    ${mixins}
+  ],
+  "client": [
+    ${client_mixins}
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}
