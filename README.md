@@ -70,3 +70,10 @@ patterns. The log must hold no errors.
 
 Push a tag matching `mod.version` in `gradle.properties`, such as `v2.0.0`. The Release workflow builds every node and
 uploads it to Modrinth and CurseForge. It needs the repository secrets `MODRINTH_TOKEN` and `CURSEFORGE_TOKEN`.
+
+To publish only some nodes, fill the workflow's Nodes field, or run locally with `-Ppublish.nodes`: comma
+separated node names, `*` matching any text (`26.4-*`, `*-fabric`). A pattern that matches no node fails the run.
+
+```bash
+./gradlew publishAllMods -Ppublish.nodes=26.4-fabric,26.4-neoforge -Ppublish.dryRun=true
+```
