@@ -30,6 +30,7 @@ This addon uses Elytra Trims rendering API to intercept the trim renderer. When 
 | 26.1.2 | NeoForge | 4.9.1 |
 | 26.2 | Fabric, NeoForge | 4.9.1 |
 | 26.3 | Fabric, NeoForge | 4.9.1 |
+| 26.4 | Fabric, NeoForge | 4.9.6 |
 
 Elytra Trims has no NeoForge release for 1.21.4, and its 4.9 NeoForge release covers only 26.1.2 of the 26.1 line.
 
@@ -42,6 +43,28 @@ Every version and loader is built from one source tree with [Stonecutter](https:
 ```
 
 Each node's jar is in `versions/<node>/build/libs/`.
+
+## In-game tests
+
+Golem Core's harness drives real dev clients. Its `-dev` jar (release named by `deps.golemcore`) and, on Fabric,
+Fabric API join the dev run only, through `gradle/golem/harness-runtime.gradle.kts`; the mod's jars never contain or
+require either.
+
+```
+./harness/harness up --nodes 26.4-fabric,26.4-neoforge
+./harness/harness run StackedElytra.java
+./harness/harness down
+```
+
+The harness runs Gradle offline: after changing `deps.golemcore` or `deps.fabric_api`, run
+`./gradlew :<node>:runClient -Pharness.spec=<any file>` once online so the new jars are cached.
+
+`harness.json` lists the 26.4 nodes. 26.1 and 1.21.4 to 1.21.10 set `deps.golemcore=` blank (no jar under their
+`deps.minecraft`).
+
+`StackedElytra` shows three armor stands from behind: coast/gold only, both trims stacked, wild/lapis only, then the
+player wearing the stacked elytra in third person. Check the screenshots by eye: the middle elytra must show both
+patterns. The log must hold no errors.
 
 ## Releasing
 

@@ -1,6 +1,6 @@
 plugins {
     id("java-library")
-    id("net.neoforged.moddev.legacyforge") version "2.0.141"
+    id("net.neoforged.moddev.legacyforge") version "2.0.150"
 }
 
 fun prop(name: String): String = property(name) as String

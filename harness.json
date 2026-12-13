@@ -1,0 +1,16 @@
+{
+  "name": "stackableelytratrims",
+  "mod": ".",
+  "golemCore": null,
+  "scenarios": "harness/scenarios",
+  "fixtures": "harness/fixtures",
+  "out": "harness/out",
+  "world": "harness",
+  "defaultNodes": ["26.4-fabric", "26.4-neoforge"],
+  "maxClients": 2,
+  "retentionHours": 10,
+  "nodes": [
+    {"name": "26.4-fabric", "minecraft": "26.4", "loader": "fabric", "port": 47699, "packFormat": 104, "java": 25},
+    {"name": "26.4-neoforge", "minecraft": "26.4", "loader": "neoforge", "port": 47700, "packFormat": 104, "java": 25}
+  ]
+}
